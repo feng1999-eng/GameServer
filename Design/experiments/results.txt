@@ -1,0 +1,24 @@
+Single input including tick, buttons and dx/dy, 100 samples: protobuf 11.35 B, fixed 8 B
+68 poses, 100 samples | mean B/frame | room application egress kB/s
+JSON objects                 3898.44   118.753
+JSON arrays                  1586.44    49.393
+Protobuf rows                1105.41    34.962
+Protobuf packed columns       590.93    19.528
+Fixed 10 B                    680.00    22.200
+Delta comparisons, map half-width 8000 cm: total, changed, mean packed B/frame, app kB/s, mean fixed B/frame, app kB/s
+  68   68    590.93    19.528    680.00    22.200
+  68   20    222.35     8.470    248.00     9.240
+ 504  504   4671.45   141.944   5040.00   153.000
+ 504  100   1244.69    39.141   1404.00    43.920
+Delta comparisons, map half-width 30000 cm: total, changed, mean packed B/frame, app kB/s, mean fixed B/frame, app kB/s
+  68   68    679.27    22.178    680.00    22.200
+  68   20    267.53     9.826    248.00     9.240
+ 504  504   5393.23   163.597   5040.00   153.000
+ 504  100   1452.88    45.386   1404.00    43.920
+Fixed encoding: total, changed, mean pose B/frame, app kB/s, 30d at 3h/day GB
+  68   20    248.0     9.240     2.994
+  68   68    680.0    22.200     7.193
+ 504  504   5040.0   153.000    49.572
+ 504  100   1404.0    43.920    14.230
+ 504    0    504.0    16.920     5.482
+All round trips OK. No WS/TLS/TCP/IP overhead, retries, events or downloads.

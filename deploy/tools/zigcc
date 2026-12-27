@@ -1,0 +1,6 @@
+#!/bin/bash
+args=()
+for arg in "$@"; do
+case "$arg" in crt*.o|rcrt1.o|--target=*|-lgcc_s|-lgcc|-nodefaultlibs|-nostartfiles|-static-pie) ;; *) args+=("$arg");; esac
+done
+exec /opt/homebrew/bin/zig cc -target x86_64-linux-musl -static "${args[@]}"

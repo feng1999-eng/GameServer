@@ -1,0 +1,34 @@
+[Unit]
+Description=Private game room relay and save service
+After=network.target
+
+[Service]
+ExecStart=/opt/game-relay/current/game-relay
+User=game-relay
+Group=game-relay
+Environment=GS_CONFIG=/opt/game-relay/current/games.toml
+Environment=GS_DB=/var/lib/game-relay/saves.db
+Environment=GS_PRIVATE=1
+EnvironmentFile=/etc/game-relay/relay.env
+StateDirectory=game-relay
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/game-relay
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitNOFILE=2048
+MemoryMax=256M
+TasksMax=40
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

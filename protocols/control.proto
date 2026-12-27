@@ -1,0 +1,18 @@
+syntax = "proto3";
+package gameserver.v1;
+
+message Hello {
+  string game = 1;
+  uint32 version = 2;
+  string code = 3;
+  string resume = 4;
+  string access = 5;
+}
+message Welcome {
+  string code = 1;
+  uint32 seat = 2;
+  uint32 epoch = 3;
+  string resume = 4;
+  uint32 mask = 5;
+  uint32 reserved_mask = 6;
+}

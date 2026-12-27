@@ -1,0 +1,22 @@
+[package]
+name = "game-relay"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = {version="0.8", features=["ws"]}
+tokio = {version="1", features=["full"]}
+prost = "0.14"
+bytes = "1"
+rand = "0.9"
+serde = {version="1",features=["derive"]}
+toml = "0.9"
+rusqlite = {version="0.38",features=["bundled"]}
+futures-util = "0.3"
+sha2 = "0.10"
+libc = "0.2"
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
